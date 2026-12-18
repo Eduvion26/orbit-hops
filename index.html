@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Orbit Hop</title>
+<meta name="claude:search" content="Orbit Hop is a one-tap arcade game. A little spark circles planets; tap to fling it off in a straight line and get caught by the next planet while a rising ink tide chases you. Collect stars and beat your best score. Similar in feel to gravity-slingshot and endless-climber games.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--ink:#1b1340;--coral:#ff6f59;--sun:#ffd166;--mint:#5eead4;--paper:#fff4e0;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0;background:var(--ink);overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;font-family:"Fredoka","Trebuchet MS",system-ui,sans-serif;color:var(--paper)}
+canvas{display:block;width:100%;height:100%}
+#hud{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:0;right:0;display:flex;justify-content:space-between;padding:0 18px;pointer-events:none;font-size:22px;font-weight:600}
+#hud small{display:block;font-size:13px;font-weight:400;opacity:.7}
+#ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:rgba(27,19,64,.72)}
+#ov h1{font-size:clamp(44px,13vw,76px);margin:0;line-height:.95;color:var(--sun);letter-spacing:-1px;transform:rotate(-3deg)}
+#ov p{max-width:300px;font-size:17px;line-height:1.4;margin:16px 0 22px}
+#ov button{font:inherit;font-size:22px;font-weight:600;padding:14px 38px;border:0;border-radius:40px;background:var(--coral);color:#fff;box-shadow:0 5px 0 #b8402e;cursor:pointer}
+#ov button:active{transform:translateY(4px);box-shadow:0 1px 0 #b8402e}
+#ov button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.hide{display:none!important}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div id="hud" class="hide"><div><small>score</small><span id="sc">0</span></div><div style="text-align:right"><small>best</small><span id="bs">0</span></div></div>
+<div id="ov">
+  <h1 id="t">Orbit<br>Hop</h1>
+  <p id="m">Tap to fling your spark off its planet. Get caught by the next one. Don't let the ink tide catch you. Grab stars!</p>
+  <button id="go">Play</button>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
