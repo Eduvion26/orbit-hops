@@ -11,6 +11,8 @@ html,body{height:100%;margin:0;background:var(--ink);overflow:hidden;touch-actio
 canvas{display:block;width:100%;height:100%}
 #hud{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:0;right:0;display:flex;justify-content:space-between;padding:0 18px;pointer-events:none;font-size:22px;font-weight:600}
 #hud small{display:block;font-size:13px;font-weight:400;opacity:.7}
+#snd{pointer-events:auto;align-self:center;font:inherit;font-size:12px;font-weight:600;padding:8px 11px;border:1px solid rgba(255,244,224,.35);border-radius:22px;background:rgba(255,244,224,.12);color:var(--paper);cursor:pointer} 
+#snd:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
 #ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;background:rgba(27,19,64,.72)}
 #ov h1{font-size:clamp(44px,13vw,76px);margin:0;line-height:.95;color:var(--sun);letter-spacing:-1px;transform:rotate(-3deg)}
 #ov p{max-width:300px;font-size:17px;line-height:1.4;margin:16px 0 22px}
@@ -22,7 +24,7 @@ canvas{display:block;width:100%;height:100%}
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="hud" class="hide"><div><small>score</small><span id="sc">0</span></div><div style="text-align:right"><small>best</small><span id="bs">0</span></div></div>
+<div id="hud" class="hide"><div><small>score</small><span id="sc">0</span></div><button id="snd" type="button" aria-pressed="true">♫ Sound: ON</button><div style="text-align:right"><small>best</small><span id="bs">0</span></div></div>
 <div id="ov">
   <h1 id="t">Orbit<br>Hop</h1>
   <p id="m">Tap to fling your spark off its planet. Get caught by the next one. Don't let the ink tide catch you. Grab stars!</p>
